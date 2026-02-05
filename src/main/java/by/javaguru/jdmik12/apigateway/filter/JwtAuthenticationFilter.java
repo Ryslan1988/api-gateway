@@ -20,6 +20,8 @@ import java.util.Optional;
 
 @Component
 public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAuthenticationFilter.Config> {
+    private final String IDENTITY_SERVICE = "identity-service";
+    private final String IDENTITY_SERVICE_PATCH = "/api/v1/auth/validate?token=";
 
     @Value("${jwt.token.secret-key}")
     private String secret;
@@ -45,7 +47,7 @@ public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAut
 
             return webClientBuilder.build()
                     .get()
-                    .uri(getServiceBaseUrl("identity-service") + "/api/v1/auth/validate?token=" + authHeader)
+                    .uri(getServiceBaseUrl(IDENTITY_SERVICE) + IDENTITY_SERVICE_PATCH + authHeader)
                     .retrieve()
                     .bodyToMono(ValidationTokenResponse.class)
                     .flatMap(isAuthenticated -> {
