@@ -1,3 +1,62 @@
+server:
+  port: 8090
+
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: recruitment-service
+          uri: lb://recruitment-service
+          predicates:
+            - Path=/recruitment-service/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: profiler-service
+          uri: lb://profiler-service
+          predicates:
+            - Path=/profiler-service/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: accounting-service
+          uri: lb://accounting-service
+          predicates:
+            - Path=/accounting-service/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: security-service
+          uri: lb://security-service
+          predicates:
+            - Path=/security-service/**
+          filters:
+            - JwtAuthenticationFilter
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+jwt.token:
+  secret-key: 5aNmQFZrxXMZgmoF8qJtF24bFueoxPZJ4MUt9E8KrsY
+
+logging:
+  level:
+    root: DEBUG
