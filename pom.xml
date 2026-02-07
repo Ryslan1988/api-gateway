@@ -19,6 +19,7 @@
         <spring-cloud.version>2024.0.0</spring-cloud.version>
         <jackson.version>0.2.4</jackson.version>
         <org.projectlombok.mapstruct.binding>0.2.0</org.projectlombok.mapstruct.binding>
+
     </properties>
 
     <dependencyManagement>

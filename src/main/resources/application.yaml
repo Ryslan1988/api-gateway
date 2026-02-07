@@ -7,6 +7,11 @@ spring:
   cloud:
     gateway:
       routes:
+        - id: identity-service
+          uri: lb://identity-service
+          predicates:
+            - Path=/api/v1/auth/**
+
         - id: recruitment-service
           uri: lb://recruitment-service
           predicates:
@@ -53,9 +58,6 @@ management:
       show-details: always
     gateway:
       enabled: true
-
-jwt.token:
-  secret-key: 5aNmQFZrxXMZgmoF8qJtF24bFueoxPZJ4MUt9E8KrsY
 
 logging:
   level:
