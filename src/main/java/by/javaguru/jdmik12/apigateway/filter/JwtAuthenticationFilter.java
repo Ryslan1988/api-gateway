@@ -14,7 +14,7 @@ import reactor.core.publisher.Mono;
 
 @Component
 public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAuthenticationFilter.Config> {
-    private static final String IDENTITY_SERVICE_PATH = "/api/v1/auth/validate?token=";
+    private static final String IDENTITY_SERVICE_PATH = "/validate?token=";
     private static final String BEARER_PREFIX = "Bearer ";
     private static final String TOKEN_PREFIX = "token ";
     private static final String USER_AUTHENTICATED = "X-User-Authenticated";
