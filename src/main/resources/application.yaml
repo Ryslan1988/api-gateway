@@ -2,43 +2,24 @@ server:
   port: 8090
 
 spring:
+  main:
+    web-application-type: reactive
   application:
     name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://keycloak.javaguru.by/realms/r.pynzar
+          jwk-set-uri: https://keycloak.javaguru.by/realms/r.pynzar/protocol/openid-connec
+
   cloud:
     gateway:
       routes:
-        - id: identity-service
-          uri: lb://identity-service
-          predicates:
-            - Path=/api/v1/auth/**
-
         - id: recruitment-service
           uri: lb://recruitment-service
           predicates:
             - Path=/recruitment-service/**
-          filters:
-            - JwtAuthenticationFilter
-
-        - id: profiler-service
-          uri: lb://profiler-service
-          predicates:
-            - Path=/profiler-service/**
-          filters:
-            - JwtAuthenticationFilter
-
-        - id: accounting-service
-          uri: lb://accounting-service
-          predicates:
-            - Path=/accounting-service/**
-          filters:
-            - JwtAuthenticationFilter
-
-        - id: security-service
-          uri: lb://security-service
-          predicates:
-            - Path=/security-service/**
-          filters:
-            - JwtAuthenticationFilter
 
 eureka:
   client:
@@ -58,9 +39,6 @@ management:
       show-details: always
     gateway:
       enabled: true
-
-integration:
-  identity-url: http://IDENTITY-SERVICE/api/v1/auth
 
 
 logging:
