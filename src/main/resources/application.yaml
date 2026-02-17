@@ -11,7 +11,6 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://keycloak.javaguru.by/realms/r.pynzar
-          jwk-set-uri: https://keycloak.javaguru.by/realms/r.pynzar/protocol/openid-connec
 
   cloud:
     gateway:
@@ -19,7 +18,7 @@ spring:
         - id: recruitment-service
           uri: lb://recruitment-service
           predicates:
-            - Path=/recruitment-service/**
+            - Path=/api/v1/recruitment/**
 
 eureka:
   client:
